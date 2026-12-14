@@ -16,6 +16,7 @@ jobs:
           unzip -q -o /tmp/snapshot.zip -d /tmp/snapshot
           cp -a /tmp/snapshot/knowledge-oss-clean/. .
           rm -f .github/workflows/import-snapshot.yml
+          rm -f .github/workflows/ci.yml
       - name: Commit snapshot
         run: |
           git config user.name "tuanhuybui"
