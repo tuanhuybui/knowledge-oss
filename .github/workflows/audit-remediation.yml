@@ -1,0 +1,47 @@
+name: Resolve audit fixes for review
+on:
+  push:
+    branches: ['security/audit-remediation']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve patched dependencies in disposable checkout
+        run: |
+          npm install --prefix backend --package-lock-only --ignore-scripts 'nodemailer@^10.6.7'
+          npm audit fix --prefix backend --package-lock-only --ignore-scripts || true
+          npm audit fix --prefix frontend --package-lock-only --ignore-scripts || true
+          # Audit may recommend a semver-major update. Only try it in this isolated job.
+          npm audit --prefix backend --audit-level=high || npm audit fix --prefix backend --package-lock-only --ignore-scripts --force || true
+          npm audit --prefix frontend --audit-level=high || npm audit fix --prefix frontend --package-lock-only --ignore-scripts --force || true
+      - name: Export public dependency manifests for maintainer review
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for (const path of ['backend/package.json','backend/package-lock.json','frontend/package.json','frontend/package-lock.json']) {
+            const data = fs.readFileSync(path,'utf8');
+            for (let offset=0; offset<data.length; offset+=3000) {
+              console.log('KOSS_MANIFEST '+JSON.stringify({path,offset,chunk:data.slice(offset,offset+3000)}));
+            }
+          }
+          NODE
+      - name: Install and validate
+        run: |
+          npm ci
+          npm ci --prefix backend
+          npm ci --prefix frontend
+          npm run lint --prefix backend
+          npm run lint --prefix frontend
+          npm run build
+          npm test --prefix backend
+          npm audit --prefix backend --audit-level=high
+          npm audit --prefix frontend --audit-level=high
