@@ -1,0 +1,6 @@
+{
+  "name": "Knowledge",
+  "description": "A smart document knowledge base and AI chatbot. Upload PDF and DOCX files to query their contents via a conversational interface using vector search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

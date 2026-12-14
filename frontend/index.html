@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+    <meta name="description" content="Knowledge | Biến dữ liệu quy trình, chính sách thành website chat thông minh chuyên nghiệp. Hỗ trợ gắn domain riêng cho doanh nghiệp." />
+    <meta name="keywords" content="AI chatbot, kiến thức doanh nghiệp, knowledge, RAG, chatbot tài liệu, quản lý quy trình, tự động hóa tri thức" />
+    <meta name="author" content="Knowledge Team" />
+    <meta name="theme-color" content="#0f172a" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Knowledge | Biến Dữ Liệu Thành Website Chat Thông Minh Chuyên Nghiệp" />
+    <meta property="og:description" content="Giải pháp tự động hóa tri thức doanh nghiệp. Biến quy trình, chính sách thành website chat AI thông minh hỗ trợ gắn domain riêng." />
+    <meta property="og:image" content="/logo.svg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Knowledge | Biến Dữ Liệu Thành Website Chat Thông Minh Chuyên Nghiệp" />
+    <meta property="twitter:description" content="Giải pháp tự động hóa tri thức doanh nghiệp. Biến quy trình, chính sách thành website chat AI thông minh hỗ trợ gắn domain riêng." />
+    <meta property="twitter:image" content="/logo.svg" />
+
+    <link rel="icon" type="image/png" href="/favicon.svg" />
+    <link rel="canonical" href="/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>Knowledge | Biến Dữ Liệu Thành Website Chat Thông Minh</title>
+    <script>
+      (function(){
+         // Immediate Theme Sync
+         var savedTheme = localStorage.getItem('theme') || 'dark';
+         document.documentElement.setAttribute('data-theme', savedTheme);
+         if (savedTheme === 'dark') {
+            document.documentElement.style.backgroundColor = '#0a0a0b';
+         } else {
+            document.documentElement.style.backgroundColor = '#ffffff';
+         }
+
+         var isCustom = /^\/p\//.test(window.location.pathname) || !!new URLSearchParams(window.location.search).get('p') || !!new URLSearchParams(window.location.hash.slice(1)).get('p');
+
+         if (isCustom) {
+            document.title = "Loading Workspace...";
+            var links = document.querySelectorAll("link[rel*='icon']");
+            links.forEach(function(l) { l.href = 'data:image/x-icon;,'; });
+         }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+  </body>
+</html>
+

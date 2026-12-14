@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+}
+
+:root {
+  --bg: #0A0A0B;
+  --surface: #141416;
+  --accent: #E0FF4F;
+  --text-main: #FFFFFF;
+  --header-text: #FFFFFF;
+  --text-dim: #88888F;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent-foreground: #0A0A0B;
+  --btn-hover: rgba(255, 255, 255, 0.05);
+  --btn-active: rgba(255, 255, 255, 0.1);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --accent-glow-primary: rgba(224,255,79,0.2);
+  --accent-glow-strong: rgba(224,255,79,0.5);
+  --accent-glow-subtle: rgba(224,255,79,0.05);
+  --accent-glow-medium: rgba(224,255,79,0.1);
+  --accent-bg-subtle: rgba(224,255,79,0.05);
+  --accent-bg-medium: rgba(224,255,79,0.1);
+  --nav-active-bg: var(--accent);
+  --nav-active-text: var(--bg);
+  --workspace-bg: rgba(255, 255, 255, 0.03);
+  --workspace-active-bg: rgba(224,255,79,0.05);
+  --chat-bg: #0A0A0B;
+  --chat-input-bg: #1C1C1E;
+  --border-strong: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme='light'] {
+  --bg: #FBFBFB; /* Extremely soft off-white */
+  --surface: #FFFFFF; /* Pure white for components */
+  --accent: #312E81; /* Deep Indigo for soft emphasis */
+  --text-main: rgb(74, 55, 40); /* Requested dark brown/ink color */
+  --header-text: rgb(74, 55, 40);
+  --text-dim: #7C6C60; /* Muted brown for descriptors */
+  --border: #F1F1F4; /* Zinc 100 - Very light borders */
+  --accent-foreground: #FFFFFF;
+  --btn-hover: #F8F8FA;
+  --btn-active: #F1F1F4;
+  --shadow-color: rgba(49, 46, 129, 0.02); /* Indigo-tinted soft depth */
+  --accent-glow-primary: rgba(49, 46, 129, 0.04);
+  --accent-glow-strong: rgba(49, 46, 129, 0.08);
+  --accent-glow-subtle: rgba(49, 46, 129, 0.01);
+  --accent-glow-medium: rgba(49, 46, 129, 0.02);
+  --accent-bg-subtle: rgba(49, 46, 129, 0.03);
+  --accent-bg-medium: rgba(49, 46, 129, 0.06);
+  --nav-active-bg: rgba(49, 46, 129, 0.05);
+  --nav-active-text: #312E81;
+  --workspace-bg: #FBFCFD;
+  --workspace-active-bg: rgba(49, 46, 129, 0.04);
+  --chat-bg: #FBFBFB;
+  --chat-input-bg: #F3F4F6;
+  --border-strong: rgba(74, 55, 40, 0.15);
+}
+
+/* Force Typography (prose) colors in light mode */
+[data-theme='light'] .prose {
+  --tw-prose-body: rgb(74, 55, 40);
+  --tw-prose-headings: var(--accent);
+  --tw-prose-bold: rgb(74, 55, 40);
+  --tw-prose-counters: #7C6C60;
+  --tw-prose-bullets: #7C6C60;
+  --tw-prose-quotes: rgb(74, 55, 40);
+  --tw-prose-links: #2563EB; /* Professional link blue */
+}
+
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-transitions * {
+  transition: none !important;
+}
+
+button, a, select, label, [role="button"] {
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  color: var(--header-text, var(--text-main));
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* Document content headings: use header-text (brand controllable), not accent (button color) */
+.document-view-content h1,
+.document-view-content h2,
+.document-view-content h3,
+.document-view-content h4 {
+  color: var(--header-text, var(--text-main)) !important;
+}
+
+/* Custom Scrollbar - Ultra Minimal */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.branding-serif {
+  font-family: "Georgia", "Times New Roman", Times, serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Global Typography Overrides */
+.prose {
+  font-family: var(--font-sans, 'Inter', sans-serif) !important;
+}
+
+/* Force Document View Typography */
+.document-view-content p {
+  color: rgb(74, 55, 40) !important;
+  font-weight: 400 !important;
+  font-size: 17px !important;
+  line-height: 1.8 !important;
+  margin-bottom: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .document-view-content p {
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+[data-theme='dark'] .document-view-content p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.document-view-content h1, 
+.document-view-content h2, 
+.document-view-content h3 {
+  color: var(--header-text, var(--text-main)) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+  scroll-margin-top: 5rem;
+}
+
+@media (min-width: 768px) {
+  .document-view-content h1, 
+  .document-view-content h2, 
+  .document-view-content h3 {
+    margin-top: 3rem !important;
+    margin-bottom: 1rem !important;
+  }
+}
+
+.document-view-content h1 { font-size: 28px !important; }
+.document-view-content h2 { font-size: 22px !important; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+.document-view-content h3 { font-size: 18px !important; }
+
+@media (min-width: 768px) {
+  .document-view-content h1 { font-size: 36px !important; }
+  .document-view-content h2 { font-size: 28px !important; }
+  .document-view-content h3 { font-size: 20px !important; }
+}
+
+.document-view-content blockquote {
+  border-left: 3px solid var(--accent);
+  background: var(--btn-hover);
+  padding: 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  font-size: 14px !important;
+  color: var(--text-dim) !important;
+  line-height: 1.6 !important;
+}
+
+.document-view-content blockquote p {
+  font-size: 14px !important;
+  margin: 0 !important;
+  color: inherit !important;
+}
+
+[data-theme='light'] .document-view-content blockquote {
+  background: rgba(49, 46, 129, 0.03);
+  border-left-color: var(--accent);
+}
+
+.document-view-content a {
+  color: var(--accent) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+/* Premium Tables Styling */
+.document-view-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5rem 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+
+.document-view-content th {
+  background: var(--btn-hover);
+  color: var(--accent);
+  text-align: left;
+  padding: 14px 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.document-view-content td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
+  opacity: 0.85;
+  white-space: normal;
+}
+
+/* Global Prose Table Styling (Chat & Portal) */
+.prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 12px;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose thead {
+  background: var(--btn-hover);
+}
+
+.prose th {
+  padding: 10px 14px !important;
+  text-align: left !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  font-size: 10px !important;
+}
+
+.prose td {
+  padding: 10px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-main) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.prose tr:last-child td {
+  border-bottom: none !important;
+}
+
+.prose tr:hover td {
+  background: var(--btn-hover);
+}
+
+/* ToC Navigation Styling */
+nav a {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav a:hover {
+  background: var(--accent-bg-subtle);
+  transform: translateX(4px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.transition-all {
+  transition-duration: 300ms;
+}
+
+/* Agent Chat: Use brand-controlled chat background */
+.agent-chat-panel {
+  background-color: var(--chat-bg) !important;
+}
+
+/* Agent Chat Mobile Full-Width Override */
+@media (max-width: 1023px) {
+  .agent-chat-panel {
+    width: 100% !important;
+  }
+}
+
+/* Workspace Responsive Grid */
+.workspace-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .workspace-grid {
+    grid-template-columns: var(--sidebar-width, 0px) 1fr var(--chat-width-computed, 0px);
+  }
+}
