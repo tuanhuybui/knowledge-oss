@@ -1,5 +1,8 @@
 # Knowledge
 
+[![Validate changes](https://github.com/tuanhuybui/knowledge-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tuanhuybui/knowledge-oss/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A self-hostable document knowledge base and AI-assisted documentation workspace. Knowledge helps teams turn PDFs, Word documents and text files into searchable, structured documentation, publish knowledge portals, and ask questions grounded in their own material.
 
 The project focuses on making knowledge management and retrieval-augmented generation (RAG) accessible to small teams, educators and independent developers without having to build a document ingestion pipeline from scratch.

@@ -2,7 +2,7 @@ name: Validate changes
 on:
   pull_request:
   push:
-    branches: [main, 'oss/public-readiness']
+    branches: [main]
 permissions:
   contents: read
 jobs:
