@@ -1,0 +1,61 @@
+# One-time initial release, after successful validation of the current main commit.
+name: Publish Knowledge v0.1.0
+on:
+  workflow_run:
+    workflows: ["Validate changes"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: knowledge-v0.1.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'tuanhuybui/knowledge-oss' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: tuanhuybui/knowledge-oss
+      VALIDATED_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      # Do not check out or execute workflow-run artifacts in this write-enabled job.
+      - name: Publish initial release for the validated main revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VALIDATED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          current_main="$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "$current_main" != "$VALIDATED_SHA" ]]; then
+            echo "A newer main commit exists; skip this run."
+            exit 0
+          fi
+          if gh release view v0.1.0 --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "v0.1.0 already exists; no changes made."
+            exit 0
+          fi
+          cat > "$RUNNER_TEMP/knowledge-release-notes.md" <<'NOTES'
+          # Knowledge v0.1.0 — initial community release
+          
+          Knowledge is an early-stage, MIT-licensed, self-hostable document intelligence and retrieval-augmented generation (RAG) workspace.
+          
+          ## Highlights
+          
+          - Import PDF, DOCX, text and Markdown documents.
+          - Organize, search, and generate structured English/Vietnamese documentation.
+          - Chat with a project-specific knowledge base and publish customizable knowledge portals.
+          - Password-protected published portals with project-scoped, expiring access tokens.
+          - Supabase Auth, fresh server-only PostgreSQL/pgvector schema, and permission verification SQL.
+          - Local setup, Docker configuration, contributor documentation, and a private security-reporting policy.
+          - Updated dependency lockfiles and automated Node.js 22 lint, build, security regression tests and dependency audits.
+          
+          ## Status and limitations
+          
+          This is the first community release, not a claim of established adoption or production readiness. No user, download, or adoption metrics are claimed. Guest workspaces, real payments, automated domain provisioning and private-document image serving are disabled or restricted by default. Database integration and production deployments require separate validation. Review README.md, SUPABASE_SETUP.md and SECURITY.md before handling sensitive data.
+          
+          Contributions and reproducible bug reports using synthetic data are welcome.
+          NOTES
+          gh release create v0.1.0 --repo "$GH_REPO" --target "$VALIDATED_SHA" --title "Knowledge v0.1.0" --notes-file "$RUNNER_TEMP/knowledge-release-notes.md"
