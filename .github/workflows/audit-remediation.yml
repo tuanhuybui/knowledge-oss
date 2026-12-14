@@ -15,14 +15,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Resolve patched dependencies in disposable checkout
+      - name: Resolve remaining low and moderate advisories in disposable checkout
         run: |
-          npm install --prefix backend --package-lock-only --ignore-scripts 'nodemailer@^10.6.7'
-          npm audit fix --prefix backend --package-lock-only --ignore-scripts || true
-          npm audit fix --prefix frontend --package-lock-only --ignore-scripts || true
-          # Audit may recommend a semver-major update. Only try it in this isolated job.
-          npm audit --prefix backend --audit-level=high || npm audit fix --prefix backend --package-lock-only --ignore-scripts --force || true
-          npm audit --prefix frontend --audit-level=high || npm audit fix --prefix frontend --package-lock-only --ignore-scripts --force || true
+          npm pkg set --prefix backend 'overrides.qs=6.16.3'
+          npm pkg set --prefix backend 'overrides.tsx.esbuild=0.28.1'
+          npm pkg set --prefix frontend 'overrides.@tailwindcss/typography.postcss-selector-parser=6.1.5'
+          npm install --prefix backend --package-lock-only --ignore-scripts
+          npm install --prefix frontend --package-lock-only --ignore-scripts
       - name: Export public dependency manifests for maintainer review
         run: |
           node --input-type=module <<'NODE'
@@ -34,7 +33,7 @@ jobs:
             }
           }
           NODE
-      - name: Install and validate
+      - name: Install and validate all severities
         run: |
           npm ci
           npm ci --prefix backend
@@ -43,5 +42,8 @@ jobs:
           npm run lint --prefix frontend
           npm run build
           npm test --prefix backend
-          npm audit --prefix backend --audit-level=high
-          npm audit --prefix frontend --audit-level=high
+          cd backend
+          npx --no-install tsx -e 'console.log("tsx smoke test passed")'
+          cd ..
+          npm audit --prefix backend --audit-level=low
+          npm audit --prefix frontend --audit-level=low
