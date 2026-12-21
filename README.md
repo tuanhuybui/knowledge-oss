@@ -79,6 +79,21 @@ npm start
 
 For a local container deployment, configure the root `.env` and run `docker compose up --build`. Configure your own HTTPS reverse proxy and hosting settings for external access; do not expose an unreviewed instance directly to the internet.
 
+## Pro Deployment Pack
+
+Knowledge OSS is free and MIT-licensed. If you want to self-host it with fewer
+surprises, the optional **Pro Deployment Pack** ($49, one-time) adds a step-by-step
+deployment guide (local, Docker Compose, VPS behind HTTPS), reviewed environment
+templates, Supabase/pgvector setup notes, a production security checklist,
+backup/update runbook, troubleshooting notes, 12 months of pack updates, and
+30 days of email support for deployment questions.
+
+Get it here: https://buy.polar.sh/polar_cl_66MooyKzSup0Gvmdk38iezGBcZ00ha9yga8mv2wzUeu
+
+The pack is documentation and support around the free code — not a license,
+not a hosted service. API keys and usage costs for Gemini, OpenAI, and
+Supabase are yours to provide.
+
 ## Contributing
 
 Contributions to document parsing, retrieval quality, accessibility, internationalization, test coverage, reproducible setup and security are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Keep issues and examples free of credentials and private documents.
